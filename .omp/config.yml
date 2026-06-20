@@ -1,0 +1,46 @@
+# Oh My Pi — LSP config pentru COSMOS
+# Activează language server în proiectele principale
+
+lsp:
+  # Voice Agent (Python)
+  - project: voice-agent
+    root: ~/cosmos/projects/voice-agent/
+    language: python
+    server: pyright
+    file_patterns: ["**/*.py"]
+  
+  # Hermes ADO Web (Python)
+  - project: hermes-ado-web
+    root: ~/cosmos/projects/hermes-ado-web/
+    language: python  
+    server: pyright
+    file_patterns: ["**/*.py"]
+  
+  # MicroBot Website (Python)
+  - project: microbot-website
+    root: ~/cosmos/projects/microbot-website/
+    language: python
+    server: pyright
+    file_patterns: ["**/*.py"]
+  
+  # Review Responder (TypeScript/Next.js)
+  - project: review-responder
+    root: ~/cosmos/projects/review-responder/
+    language: typescript
+    server: typescript-language-server
+    file_patterns: ["**/*.ts", "**/*.tsx"]
+  
+  # Hermes ADO App (Flutter/Dart)
+  - project: hermes-ado-app
+    root: ~/cosmos/projects/hermes-ado-app/
+    language: dart
+    server: dart_language_server
+    file_patterns: ["**/*.dart"]
+
+# Kernel bridge (Python+JS) pentru voice-agent
+kernel_bridge:
+  - project: voice-agent
+    python_main: main.py
+    javascript_workers:
+      - twilio-webhook
+      - gemini-stream
